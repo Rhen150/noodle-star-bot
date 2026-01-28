@@ -1,49 +1,64 @@
-"""Load the location graph from locations.json."""
+"""Load the tile map from compact tile-grid JSON."""
 
 import json
 from pathlib import Path
 from typing import Optional
 
-from .models import Edge, Location, LocationGraph
+from .models import Tile, TileMap, TILE_DEFAULTS
 
 
 _LOCATIONS_DIR = Path(__file__).parent
-_DEFAULT_JSON = _LOCATIONS_DIR / "locations.json"
+_DEFAULT_JSON = _LOCATIONS_DIR / "NoodleScape_001.json"
 
 
-def load_location_graph(json_path: Optional[Path] = None) -> LocationGraph:
+def load_tile_map(json_path: Optional[Path] = None) -> TileMap:
     """
-    Load and return a LocationGraph from a JSON file.
+    Load and return a TileMap from a compact tile-grid JSON file.
 
     Args:
-        json_path: Path to the JSON file. Defaults to locations/locations.json.
+        json_path: Path to the JSON file. Defaults to locations/NoodleScape_001.json.
 
     Returns:
-        A fully-populated LocationGraph with indexes ready to query.
+        A fully-populated TileMap ready to query.
     """
     path = json_path or _DEFAULT_JSON
 
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    graph = LocationGraph()
-    graph.metadata = data.get("metadata", {})
+    metadata = data.get("metadata", {})
+    width = metadata.get("width", 20)
+    height = metadata.get("height", 15)
 
-    for loc_id, loc_data in data.get("locations", {}).items():
-        graph.locations[loc_id] = Location(
-            id=loc_data["id"],
-            name=loc_data["name"],
-            display_name=loc_data["display_name"],
-            size=loc_data["size"],
-            row=loc_data["row"],
-            col=loc_data["col"],
+    tiles: dict[tuple[int, int], Tile] = {}
+
+    for tile_data in data.get("tiles", []):
+        x = tile_data.get("x")
+        y = tile_data.get("y")
+        if x is None or y is None:
+            continue
+
+        # Apply defaults for missing fields
+        tile = Tile(
+            x=x,
+            y=y,
+            terrain=tile_data.get("terrain", TILE_DEFAULTS["terrain"]),
+            enter_cost=tile_data.get("enter_cost", TILE_DEFAULTS["enter_cost"]),
+            size=tile_data.get("size", TILE_DEFAULTS["size"]),
+            security=tile_data.get("security", TILE_DEFAULTS["security"]),
+            blocked=tile_data.get("blocked", TILE_DEFAULTS["blocked"]),
+            spawn=tile_data.get("spawn", TILE_DEFAULTS["spawn"]),
+            name=tile_data.get("name", TILE_DEFAULTS["name"]),
+            events=tile_data.get("events", TILE_DEFAULTS["events"].copy()),
+            action_types=tile_data.get("action_types", TILE_DEFAULTS["action_types"].copy()),
+            quest_types=tile_data.get("quest_types", TILE_DEFAULTS["quest_types"].copy()),
         )
 
-    for edge_data in data.get("edges", []):
-        graph.edges.append(Edge(
-            from_id=edge_data["from"],
-            to_id=edge_data["to"],
-            travel_time=edge_data["travel_time"],
-        ))
+        tiles[(x, y)] = tile
 
-    return graph
+    return TileMap(
+        width=width,
+        height=height,
+        tiles=tiles,
+        metadata=metadata,
+    )

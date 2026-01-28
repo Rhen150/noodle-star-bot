@@ -1,0 +1,1252 @@
+{
+  "metadata": {
+    "width": 20,
+    "height": 15
+  },
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "terrain": "water",
+      "enter_cost": 3,
+      "blocked": true,
+      "name": "Northern_Sea"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "size": 1,
+      "security": 4,
+      "name": "SaltWind_Lighthouse",
+      "action_types": [
+        "fish"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "size": 1,
+      "security": 4,
+      "name": "SaltWind_Market_Row"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "size": 1,
+      "security": 4,
+      "name": "SaltWind_Coastal_Orchard"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "size": 1,
+      "security": 4,
+      "name": "Saltwind_Beach"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "size": 2,
+      "security": 4,
+      "name": "Guild_Hall",
+      "action_types": [
+        "duel"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "security": 3,
+      "name": "Saltwind_Beach_Fishery",
+      "action_types": [
+        "trade"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "size": 1,
+      "security": 2,
+      "name": "Saltwind_Beach_Pier",
+      "action_types": [
+        "fish"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "size": 1,
+      "security": 1,
+      "name": "E_Saltwind_Beach"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "size": 2,
+      "name": "Saltwind_Beach"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "terrain": "gate",
+      "enter_cost": 2,
+      "size": 2,
+      "security": 4,
+      "name": "Noodle_Town_North_Gate"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "terrain": "cave",
+      "enter_cost": 4,
+      "size": 1,
+      "name": "Old_Mine",
+      "action_types": [
+        "mine"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "terrain": "heath",
+      "enter_cost": 2,
+      "size": 2,
+      "name": "N_Foxglove",
+      "action_types": [
+        "forage"
+      ]
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "size": 2,
+      "security": 5,
+      "name": "Noodle_Town_Restaurant",
+      "action_types": [
+        "shop",
+        "trade"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "size": 2,
+      "security": 5,
+      "name": "Noodle_Town_Hotel",
+      "action_types": [
+        "rest"
+      ]
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "size": 2,
+      "security": 5,
+      "name": "Noodle_Town_Prison"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "size": 2,
+      "security": 5,
+      "name": "East_Noodle_Town"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "terrain": "heath",
+      "enter_cost": 2,
+      "size": 2,
+      "name": "S_Foxglove"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "size": 2,
+      "security": 5,
+      "name": "Noodle_Town_Foundry",
+      "action_types": [
+        "trade"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "size": 2,
+      "security": 5,
+      "name": "Noodletown_Town_Square,"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "size": 2,
+      "security": 5,
+      "name": "Noodletown_Bank",
+      "action_types": [
+        "bank"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "size": 2,
+      "security": 5,
+      "name": "Noodle_Town_Police_Station"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "terrain": "gate",
+      "enter_cost": 2,
+      "security": 4,
+      "name": "Noodle_Town_East_Gate"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "size": 2,
+      "security": 2,
+      "name": "N_Lantern_Path"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "terrain": "forest",
+      "enter_cost": 3,
+      "size": 3,
+      "name": "N_Mossveil_Wood"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "terrain": "dunes",
+      "enter_cost": 3,
+      "size": 3,
+      "name": "NW_Saffron_Dunes"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "terrain": "dunes",
+      "enter_cost": 3,
+      "size": 3,
+      "name": "NE_Saffron_Dunes",
+      "action_types": [
+        "fish",
+        "forage"
+      ]
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "terrain": "mountain",
+      "enter_cost": 5,
+      "blocked": true
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "size": 2,
+      "security": 5,
+      "name": "Noodle_Town_Crafting",
+      "action_types": [
+        "craft"
+      ]
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "size": 2,
+      "security": 5,
+      "name": "The_Noodle_Casinos"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "size": 2,
+      "security": 5,
+      "name": "Noodle_Town_General_Store"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "size": 2,
+      "security": 5,
+      "name": "Noodle_Town_Urgent_Care"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "size": 2,
+      "security": 1,
+      "name": "S_Lantern_Path"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "terrain": "bridge",
+      "enter_cost": 2,
+      "size": 2,
+      "security": 2,
+      "name": "Lanternspan_Bridge",
+      "action_types": [
+        "fish"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "terrain": "forest",
+      "enter_cost": 3,
+      "size": 4,
+      "name": "Mossveil_Wood"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "terrain": "dunes",
+      "enter_cost": 3,
+      "size": 4,
+      "name": "Saffron_Dunes",
+      "action_types": [
+        "fish"
+      ]
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "terrain": "water",
+      "enter_cost": 3,
+      "size": 4,
+      "blocked": true
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "terrain": "gate",
+      "enter_cost": 2,
+      "size": 2,
+      "security": 4,
+      "name": "Noodle_Town_South_Gate"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "terrain": "wetland",
+      "enter_cost": 4,
+      "size": 2,
+      "name": "Mistreed_Fen"
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "terrain": "forest",
+      "enter_cost": 3,
+      "size": 3,
+      "name": "S_Mossveil_Wood"
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "terrain": "dunes",
+      "enter_cost": 3,
+      "size": 3,
+      "name": "SW_Saffron_Dunes"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "terrain": "dunes",
+      "enter_cost": 3,
+      "size": 3,
+      "name": "SE_Saffron_Dunes",
+      "action_types": [
+        "fish",
+        "forage"
+      ]
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "terrain": "mountain",
+      "enter_cost": 5,
+      "security": 2,
+      "blocked": true
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "terrain": "bridge",
+      "enter_cost": 2,
+      "size": 2,
+      "security": 2,
+      "name": "S_Stonearch_Bridge"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "terrain": "river",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "PenneBrook_River"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "terrain": "swamp",
+      "enter_cost": 5,
+      "size": 2,
+      "name": "N_Blackmire"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "terrain": "gate",
+      "enter_cost": 2,
+      "size": 2,
+      "security": 5,
+      "name": "Ironwatch_Desert_Gate"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "terrain": "forest",
+      "enter_cost": 3,
+      "size": 2,
+      "name": "NW_Whispering_Pines"
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "terrain": "forest",
+      "enter_cost": 3,
+      "size": 2,
+      "security": 1,
+      "name": "NE_Whispering_Pines"
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "size": 2,
+      "name": "BanditsTrail_North"
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "terrain": "wetland",
+      "enter_cost": 4,
+      "size": 2,
+      "security": 1,
+      "name": "Reedwater_Flats"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "terrain": "lake",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "Orzo_Lake"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "terrain": "lake",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "Orzo_Lake"
+    },
+    {
+      "x": 9,
+      "y": 8,
+      "terrain": "swamp",
+      "enter_cost": 5,
+      "size": 2,
+      "name": "W_Blackmire"
+    },
+    {
+      "x": 10,
+      "y": 8,
+      "terrain": "swamp",
+      "enter_cost": 5,
+      "size": 2,
+      "name": "Blackmire"
+    },
+    {
+      "x": 11,
+      "y": 8,
+      "terrain": "gate",
+      "enter_cost": 2,
+      "size": 2,
+      "security": 5,
+      "name": "Ironwatch_West_Gate"
+    },
+    {
+      "x": 12,
+      "y": 8,
+      "size": 2,
+      "security": 1,
+      "name": "Ironwatch_Slums",
+      "action_types": [
+        "bank",
+        "shop",
+        "craft",
+        "trade",
+        "duel",
+        "rest"
+      ]
+    },
+    {
+      "x": 13,
+      "y": 8,
+      "size": 2,
+      "security": 5,
+      "name": "Ironwatch_Garrison"
+    },
+    {
+      "x": 14,
+      "y": 8,
+      "terrain": "mountain",
+      "enter_cost": 5,
+      "security": 2,
+      "blocked": true
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "terrain": "cave",
+      "enter_cost": 4,
+      "size": 2,
+      "name": "Deep_Mine",
+      "action_types": [
+        "mine",
+        "fish"
+      ]
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "terrain": "forest",
+      "enter_cost": 3,
+      "size": 2,
+      "name": "SW_Whispering_Pines"
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "terrain": "forest",
+      "enter_cost": 3,
+      "size": 2,
+      "name": "SE_Whispering_Pines"
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "size": 2,
+      "name": "BanditsTrail_South"
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "terrain": "heath",
+      "enter_cost": 2,
+      "size": 2,
+      "name": "N_Brackenmoor",
+      "action_types": [
+        "fish",
+        "forage"
+      ]
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "terrain": "lake",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "Orzo_Lake"
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "terrain": "lake",
+      "enter_cost": 9999,
+      "blocked": true,
+      "name": "Orzo_Lake"
+    },
+    {
+      "x": 9,
+      "y": 9,
+      "terrain": "heath",
+      "enter_cost": 2,
+      "size": 2,
+      "name": "N_Skylark_Downs"
+    },
+    {
+      "x": 10,
+      "y": 9,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 11,
+      "y": 9,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 12,
+      "y": 9,
+      "terrain": "wall",
+      "enter_cost": 9999,
+      "security": 5,
+      "blocked": true
+    },
+    {
+      "x": 13,
+      "y": 9,
+      "terrain": "gate",
+      "enter_cost": 2,
+      "security": 3,
+      "name": "Ironwatch_Southknife_Gate"
+    },
+    {
+      "x": 14,
+      "y": 9,
+      "terrain": "mountain",
+      "enter_cost": 5,
+      "security": 2,
+      "blocked": true
+    },
+    {
+      "x": 2,
+      "y": 10,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 3,
+      "y": 10,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 4,
+      "y": 10,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "terrain": "heath",
+      "enter_cost": 2,
+      "size": 2,
+      "name": "W_Brackenmoor",
+      "action_types": [
+        "forage"
+      ]
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "terrain": "heath",
+      "enter_cost": 2,
+      "size": 2,
+      "name": "Brackenmoor"
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "size": 4,
+      "name": "W_Glasswind_Sands",
+      "action_types": [
+        "mine",
+        "fish"
+      ]
+    },
+    {
+      "x": 8,
+      "y": 10,
+      "terrain": "beach",
+      "enter_cost": 2,
+      "size": 4,
+      "name": "E_Glasswind_Sands",
+      "action_types": [
+        "fish"
+      ]
+    },
+    {
+      "x": 9,
+      "y": 10,
+      "terrain": "heath",
+      "enter_cost": 2,
+      "size": 2,
+      "name": "S_Skylark_Downs"
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 12,
+      "y": 10,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 13,
+      "y": 10,
+      "terrain": "cave",
+      "enter_cost": 4,
+      "size": 2,
+      "security": 1,
+      "name": "Southknife_Pass",
+      "action_types": [
+        "mine",
+        "fish",
+        "forage"
+      ]
+    },
+    {
+      "x": 14,
+      "y": 10,
+      "terrain": "mountain",
+      "enter_cost": 5,
+      "security": 2,
+      "blocked": true
+    },
+    {
+      "x": 5,
+      "y": 11,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 7,
+      "y": 11,
+      "terrain": "dunes",
+      "enter_cost": 3,
+      "size": 4,
+      "name": "W_Southern_Sunburnt_Ridges"
+    },
+    {
+      "x": 8,
+      "y": 11,
+      "terrain": "dunes",
+      "enter_cost": 3,
+      "size": 4,
+      "name": "E_W_Southern_Sunburnt_Ridges"
+    },
+    {
+      "x": 9,
+      "y": 11,
+      "terrain": "cave",
+      "enter_cost": 4,
+      "size": 3,
+      "security": 1,
+      "name": "Ancient_Dungeon",
+      "action_types": [
+        "mine"
+      ]
+    },
+    {
+      "x": 10,
+      "y": 11,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 13,
+      "y": 11,
+      "terrain": "cliff",
+      "enter_cost": 9999,
+      "blocked": true
+    },
+    {
+      "x": 7,
+      "y": 12,
+      "terrain": "mountain",
+      "enter_cost": 5,
+      "security": 2,
+      "blocked": true
+    },
+    {
+      "x": 8,
+      "y": 12,
+      "terrain": "mountain",
+      "enter_cost": 5,
+      "security": 2,
+      "blocked": true
+    },
+    {
+      "x": 9,
+      "y": 12,
+      "terrain": "mountain",
+      "enter_cost": 5,
+      "security": 2,
+      "blocked": true
+    }
+  ]
+}

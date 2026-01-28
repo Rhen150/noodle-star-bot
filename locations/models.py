@@ -1,107 +1,158 @@
-"""Data models for the location graph."""
+"""Data models for the tile-grid map."""
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Optional
 
 
 @dataclass
-class Location:
-    """A walkable location node on the world map."""
-    id: str
-    name: str
-    display_name: str
-    size: int
-    row: int
-    col: int
+class Tile:
+    """A single tile on the world grid."""
+    x: int
+    y: int
+    terrain: str = "path"
+    enter_cost: float = 1
+    size: int = 0
+    security: int = 0
+    blocked: bool = False
+    spawn: bool = False
+    name: str = ""
+    events: list[str] = field(default_factory=list)
+    action_types: list[str] = field(default_factory=list)
+    quest_types: list[str] = field(default_factory=list)
+
+
+# Default values for Tile fields (used for compact serialization)
+TILE_DEFAULTS = {
+    "terrain": "path",
+    "enter_cost": 1,
+    "size": 0,
+    "security": 0,
+    "blocked": False,
+    "spawn": False,
+    "name": "",
+    "events": [],
+    "action_types": [],
+    "quest_types": [],
+}
 
 
 @dataclass
-class Edge:
-    """A directed connection between two locations."""
-    from_id: str
-    to_id: str
-    travel_time: float  # minutes
-
-
-@dataclass
-class LocationGraph:
+class TileMap:
     """
-    The complete world graph: locations + directed edges.
+    The complete tile-grid map: width, height, and a dict of tiles.
 
-    Provides lookup helpers for adjacency, neighbor lists, and
-    location resolution by id or display name.
+    Provides lookup helpers for adjacency, neighbors, named tiles,
+    and travel time calculations.
     """
-    locations: Dict[str, Location] = field(default_factory=dict)
-    edges: List[Edge] = field(default_factory=list)
+    width: int
+    height: int
+    tiles: dict[tuple[int, int], Tile] = field(default_factory=dict)
     metadata: dict = field(default_factory=dict)
 
-    # Built on first access via _build_indexes()
-    _adjacency: Optional[Dict[str, List[Edge]]] = field(
-        default=None, init=False, repr=False
-    )
-    _alias_map: Optional[Dict[str, str]] = field(
-        default=None, init=False, repr=False
-    )
+    # Default terrain for missing/filler tiles
+    _filler_terrain: str = field(default="mountain", init=False, repr=False)
 
-    # ------------------------------------------------------------------
-    # Index building
-    # ------------------------------------------------------------------
-
-    def _build_indexes(self) -> None:
-        """Build adjacency list and alias lookup from raw data."""
-        # Adjacency: location_id -> list of outgoing edges
-        adj: Dict[str, List[Edge]] = {loc_id: [] for loc_id in self.locations}
-        for edge in self.edges:
-            if edge.from_id in adj:
-                adj[edge.from_id].append(edge)
-        self._adjacency = adj
-
-        # Alias map: lowered display_name / id / raw name -> location id
-        aliases: Dict[str, str] = {}
-        for loc in self.locations.values():
-            aliases[loc.id] = loc.id
-            aliases[loc.display_name.lower()] = loc.id
-            aliases[loc.name.lower()] = loc.id
-        self._alias_map = aliases
-
-    def _ensure_indexes(self) -> None:
-        if self._adjacency is None:
-            self._build_indexes()
+    def __post_init__(self):
+        # Allow metadata to override filler terrain
+        if "filler_terrain" in self.metadata:
+            self._filler_terrain = self.metadata["filler_terrain"]
 
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
 
-    def get_neighbors(self, location_id: str) -> List[Edge]:
-        """Return outgoing edges from a location."""
-        self._ensure_indexes()
-        return self._adjacency.get(location_id, [])
-
-    def get_location(self, location_id: str) -> Optional[Location]:
-        """Look up a location by exact id."""
-        return self.locations.get(location_id)
-
-    def resolve_location(self, name: str) -> Optional[Location]:
+    def get_tile(self, x: int, y: int) -> Tile:
         """
-        Resolve a location by id, display name, or raw name (case-insensitive).
+        Get the tile at (x, y).
 
-        Returns None if no match.
+        Returns a blocked filler tile for missing coordinates within bounds,
+        or raises IndexError for out-of-bounds access.
         """
-        self._ensure_indexes()
-        loc_id = self._alias_map.get(name.lower().strip())
-        if loc_id is None:
-            return None
-        return self.locations.get(loc_id)
+        if not (0 <= x < self.width and 0 <= y < self.height):
+            raise IndexError(f"Coordinates ({x}, {y}) out of bounds for {self.width}x{self.height} grid")
 
-    def are_adjacent(self, from_id: str, to_id: str) -> bool:
-        """Check whether a direct edge exists from from_id to to_id."""
-        self._ensure_indexes()
-        return any(e.to_id == to_id for e in self._adjacency.get(from_id, []))
+        if (x, y) in self.tiles:
+            return self.tiles[(x, y)]
 
-    def travel_time(self, from_id: str, to_id: str) -> Optional[float]:
-        """Return the travel time for a direct edge, or None if not adjacent."""
-        self._ensure_indexes()
-        for edge in self._adjacency.get(from_id, []):
-            if edge.to_id == to_id:
-                return edge.travel_time
+        # Return a filler blocked tile for missing positions
+        return Tile(
+            x=x,
+            y=y,
+            terrain=self._filler_terrain,
+            blocked=True,
+            enter_cost=9999,
+        )
+
+    def get_neighbors(self, x: int, y: int) -> list[Tile]:
+        """
+        Return adjacent non-blocked tiles (4-directional: up, down, left, right).
+        """
+        neighbors = []
+        for dx, dy in [(0, -1), (0, 1), (-1, 0), (1, 0)]:
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < self.width and 0 <= ny < self.height:
+                tile = self.get_tile(nx, ny)
+                if not tile.blocked:
+                    neighbors.append(tile)
+        return neighbors
+
+    def get_named_tile(self, name: str) -> Optional[Tile]:
+        """
+        Find a tile by name (case-insensitive).
+
+        Returns None if no tile has that name.
+        """
+        name_lower = name.lower().strip()
+        for tile in self.tiles.values():
+            if tile.name.lower() == name_lower:
+                return tile
         return None
+
+    def get_tiles_by_action(self, action: str) -> list[Tile]:
+        """
+        Return all tiles that have the given action_type.
+        """
+        action_lower = action.lower().strip()
+        return [
+            tile for tile in self.tiles.values()
+            if any(a.lower() == action_lower for a in tile.action_types)
+        ]
+
+    def get_spawn(self) -> Optional[Tile]:
+        """
+        Return the spawn tile, or None if no spawn is set.
+        """
+        for tile in self.tiles.values():
+            if tile.spawn:
+                return tile
+        return None
+
+    def are_adjacent(self, x1: int, y1: int, x2: int, y2: int) -> bool:
+        """
+        Check whether two coordinates are orthogonally adjacent.
+        """
+        return abs(x1 - x2) + abs(y1 - y2) == 1
+
+    def travel_time(self, x1: int, y1: int, x2: int, y2: int) -> Optional[float]:
+        """
+        Calculate travel time between two adjacent non-blocked tiles.
+
+        Returns base_step_time + destination.enter_cost, or None if:
+        - Tiles are not adjacent
+        - Either tile is blocked
+        - Either tile is out of bounds
+        """
+        if not self.are_adjacent(x1, y1, x2, y2):
+            return None
+
+        try:
+            src = self.get_tile(x1, y1)
+            dst = self.get_tile(x2, y2)
+        except IndexError:
+            return None
+
+        if src.blocked or dst.blocked:
+            return None
+
+        base_step_time = self.metadata.get("base_step_time", 0.5)
+        return base_step_time + dst.enter_cost
