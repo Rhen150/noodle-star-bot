@@ -1,0 +1,198 @@
+NAME STANDARDS
+
+in the .csv each file will be named by location name,size#, block/loc
+
+TRAVEL DISTANCE -
+Below are a couple concrete examples using your current grid, assuming **4-direction movement** (up/down/left/right), `block` tiles are impassable, and travel time is computed per step as:
+
+* **edge_time = base_step + enter_cost(destination_size)**
+* Let **base_step = 1 minute**
+* Example **enter_cost** table (tunable):
+
+  * size0 → 0
+  * size1 → 1
+  * size2 → 2
+  * size3 → 4
+  * size4 → 7
+
+### Example 1: Stone_Bridge → Northern_Whispering_Forest
+
+These are adjacent (D2 → E2).
+
+* Destination is `Northern_Whispering_Forest,3,loc`
+* edge_time = 1 + enter_cost(3)
+* edge_time = 1 + 4 = **5 minutes**
+
+Reverse direction (shows why edges can be directional if you use destination enter cost):
+
+Northern_Whispering_Forest → Stone_Bridge
+
+* destination size is 1
+* edge_time = 1 + 1 = **2 minutes**
+
+### Example 2: Noodletown_East_Gate → Whispering_Forest → Ancient_Shrine
+
+These are adjacent moves (D3 → E3 → F3).
+
+Step 1: `Noodletown_East_Gate,0,loc` → `Whispering_Forest,4,loc`
+
+* edge_time = 1 + enter_cost(4) = 1 + 7 = **8 minutes**
+
+Step 2: `Whispering_Forest,4,loc` → `Ancient_Shrine,2,loc`
+
+* edge_time = 1 + enter_cost(2) = 1 + 2 = **3 minutes**
+
+Total travel time for that 2-step path: **8 + 3 = 11 minutes**
+
+### How blocks affect computation (quick tie-in to your map)
+
+Tiles like `Noodletown_Wall,0,block` and `River,0,block` simply produce **no edges**, so the pathfinder cannot step through them. That is why `River_Crossing,1,loc` becomes a natural chokepoint: it is the walkable node that creates the only valid edges across the river row.
+
+If you tell me what minute ranges you want for sizes 0–4 (for example “size0 instant, size4 around 30 minutes”), I can propose a better enter_cost table that hits your targets.
+
+MORE IN DEPTH IDEAS ABOUT TRAVEL AND HOW IT WORKS - 
+
+Here is the full travel concept, end-to-end, in a way that maps directly to your grid CSV and a Discord bot.
+
+## 1) World representation
+
+You are building a world as a **graph** derived from a **grid**:
+
+* The Google Sheet grid is your “map view.”
+* Each walkable cell (`...,loc`) is a **node** (a place a player can stand).
+* Two nodes become connected by an **edge** if they are adjacent on the grid (typically up/down/left/right).
+* `block` cells create no nodes and therefore break edges, shaping chokepoints (walls, rivers).
+
+This gives you two benefits:
+
+* Humans can see the world layout at a glance.
+* The bot can compute valid movement automatically.
+
+## 2) Adjacency and paths
+
+With 4-direction movement:
+
+* From a node, legal moves are to any neighbor node directly above, below, left, or right that is also `loc`.
+* A **path** is a sequence of adjacent nodes.
+* **Distance** is the number of edges (steps) in that path.
+
+So “how far is A from B” becomes “how many steps through valid tiles.”
+
+## 3) Travel time comes from edges, not just destinations
+
+Travel time should be computed per step (per edge), because:
+
+* Different connections can feel different.
+* You can later add roads, shortcuts, bridges, and difficult terrain without redesigning the whole system.
+
+The simplest general rule is:
+
+**time to move = base_step_time + cost_to_enter(destination)**
+
+Where:
+
+* `base_step_time` is a constant (example: 1 minute).
+* `cost_to_enter(destination)` is derived from the destination node’s `size`.
+
+This is why “big forest” can take longer to move into, while moving out into a gate can be quick.
+
+You can make times symmetric if you want, but using “enter cost” naturally creates a directional feel that matches intuition.
+
+## 4) The role of `size`
+
+Your `size` is a tuning knob that represents how time-consuming it is to traverse or enter an area.
+
+Common ways to use it:
+
+### A) Enter-cost model (recommended)
+
+* Each move’s time depends heavily on the destination size.
+* Big areas feel “slow to enter,” small areas feel “fast.”
+
+### B) Combined model
+
+* Use both destination size and step distance (if you have coordinates beyond adjacency or allow multi-step moves).
+* This becomes useful once your map grows.
+
+### C) Overrides
+
+Even with size-based computation, you will sometimes want exceptions:
+
+* A bridge edge might be faster than normal.
+* A swamp edge might be slower than normal.
+
+So you allow optional per-edge overrides that replace the computed time for a specific connection.
+
+## 5) Player experience and commands
+
+At runtime, each player has a `current_location_id`.
+
+Key commands typically look like:
+
+* `!where` shows current location, nearby locations.
+* `!travel <neighbor>` moves one step to an adjacent node.
+* `!map` prints a simplified map, or a local region around the player.
+
+Interaction rule becomes easy:
+
+* Players can only duel, trade, farm together, etc. if `playerA.location_id == playerB.location_id`.
+
+## 6) How “waiting” works in a Discord bot
+
+You have two broad implementations. Both work; the choice changes how it feels.
+
+### Option 1: Cooldown-based travel (often best UX)
+
+* When you move, you immediately arrive.
+* You cannot move again until `now >= next_move_time`.
+
+This avoids long “in transit” states and is simpler to manage.
+
+### Option 2: In-transit travel
+
+* When you move, you enter a “traveling” state with an arrival time.
+* Until arrival, location-based actions are restricted or treated specially.
+
+This is more immersive but can be frustrating if times are long.
+
+If you want 10–30 minute moves, cooldown-based usually causes less pain than “you are locked out of the world for 30 minutes.”
+
+## 7) Scaling up: routes, large regions, and readability
+
+If you want a forest to feel large, you have two strong tools:
+
+* **Split it into multiple nodes** (you already started: Northern and Southern forest).
+* Use **size-based enter costs** so stepping deeper into wilderness is slower than moving around town.
+
+This gives you depth without forcing a single huge timer on one edge.
+
+## 8) What the bot must do behind the scenes
+
+At startup:
+
+1. Parse the grid CSV.
+2. Create nodes for every `loc` cell (unique IDs).
+3. Create edges for adjacent walkable cells.
+4. Compute each edge’s travel time using your size rule (plus overrides if any).
+5. Validate:
+
+   * every `loc` has size and type
+   * every node ID is unique
+   * the graph is not accidentally disconnected (unless intended)
+
+At runtime:
+
+* Update player location and their next-move time when travel occurs.
+* Use graph connectivity to validate allowed movement and compute routes if you add multi-step travel.
+
+## 9) Example in your map terms
+
+* `Noodletown_East_Gate,0,loc -> Whispering_Forest,4,loc` is a single edge, but it can be slow because the forest is large.
+* `Stone_Bridge,1,loc -> Northern_Whispering_Forest,3,loc` is also one edge, but less slow.
+* The wall tiles prevent “shortcuts” through town borders.
+* The river tiles force travel through `River_Crossing`.
+
+That is the entire idea: a visible grid that becomes a graph of walkable nodes, where each step has a computed time shaped by the size of what you are moving into, with optional special-case edges.
+
+If you tell me which travel model you want (cooldown arrival vs in-transit), I can recommend size-to-minutes values that will feel good and not stall the game.
+
