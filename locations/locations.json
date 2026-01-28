@@ -1,0 +1,343 @@
+{
+  "metadata": {
+    "source_file": "Noodletopia - Sheet1.csv",
+    "base_step_time": 0.5,
+    "enter_costs": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 7
+    }
+  },
+  "locations": {
+    "farmlands": {
+      "id": "farmlands",
+      "name": "Farmlands",
+      "display_name": "Farmlands",
+      "size": 3,
+      "row": 0,
+      "col": 0
+    },
+    "market_row": {
+      "id": "market_row",
+      "name": "Market_Row",
+      "display_name": "Market Row",
+      "size": 2,
+      "row": 0,
+      "col": 1
+    },
+    "orchard": {
+      "id": "orchard",
+      "name": "Orchard",
+      "display_name": "Orchard",
+      "size": 3,
+      "row": 0,
+      "col": 2
+    },
+    "guild_hall": {
+      "id": "guild_hall",
+      "name": "Guild_Hall",
+      "display_name": "Guild Hall",
+      "size": 2,
+      "row": 0,
+      "col": 3
+    },
+    "old_mine": {
+      "id": "old_mine",
+      "name": "Old_Mine",
+      "display_name": "Old Mine",
+      "size": 1,
+      "row": 0,
+      "col": 4
+    },
+    "noodletown_north_gate": {
+      "id": "noodletown_north_gate",
+      "name": "Noodletown_North_Gate",
+      "display_name": "Noodletown North Gate",
+      "size": 0,
+      "row": 1,
+      "col": 1
+    },
+    "stone_bridge": {
+      "id": "stone_bridge",
+      "name": "Stone_Bridge",
+      "display_name": "Stone Bridge",
+      "size": 1,
+      "row": 1,
+      "col": 3
+    },
+    "northern_whispering_forest": {
+      "id": "northern_whispering_forest",
+      "name": "Northern_Whispering_Forest",
+      "display_name": "Northern Whispering Forest",
+      "size": 3,
+      "row": 1,
+      "col": 4
+    },
+    "noodletown_town_square": {
+      "id": "noodletown_town_square",
+      "name": "Noodletown_Town_Square",
+      "display_name": "Noodletown Town Square",
+      "size": 2,
+      "row": 2,
+      "col": 1
+    },
+    "noodletown_bank": {
+      "id": "noodletown_bank",
+      "name": "Noodletown_Bank",
+      "display_name": "Noodletown Bank",
+      "size": 1,
+      "row": 2,
+      "col": 2
+    },
+    "noodletown_east_gate": {
+      "id": "noodletown_east_gate",
+      "name": "Noodletown_East_Gate",
+      "display_name": "Noodletown East Gate",
+      "size": 0,
+      "row": 2,
+      "col": 3
+    },
+    "whispering_forest": {
+      "id": "whispering_forest",
+      "name": "Whispering_Forest",
+      "display_name": "Whispering Forest",
+      "size": 4,
+      "row": 2,
+      "col": 4
+    },
+    "deep_whispering_forest": {
+      "id": "deep_whispering_forest",
+      "name": "Deep_Whispering_Forest",
+      "display_name": "Deep Whispering Forest",
+      "size": 3,
+      "row": 2,
+      "col": 5
+    },
+    "ancient_shrine": {
+      "id": "ancient_shrine",
+      "name": "Ancient_Shrine",
+      "display_name": "Ancient Shrine",
+      "size": 2,
+      "row": 2,
+      "col": 6
+    },
+    "noodletown_south_gate": {
+      "id": "noodletown_south_gate",
+      "name": "Noodletown_South_Gate",
+      "display_name": "Noodletown South Gate",
+      "size": 0,
+      "row": 3,
+      "col": 1
+    },
+    "southern_whispering_forest": {
+      "id": "southern_whispering_forest",
+      "name": "Southern_Whispering_Forest",
+      "display_name": "Southern Whispering Forest",
+      "size": 3,
+      "row": 3,
+      "col": 4
+    },
+    "river_crossing": {
+      "id": "river_crossing",
+      "name": "River_Crossing",
+      "display_name": "River Crossing",
+      "size": 1,
+      "row": 4,
+      "col": 1
+    }
+  },
+  "edges": [
+    {
+      "from": "farmlands",
+      "to": "market_row",
+      "travel_time": 2.5
+    },
+    {
+      "from": "market_row",
+      "to": "noodletown_north_gate",
+      "travel_time": 0.5
+    },
+    {
+      "from": "market_row",
+      "to": "farmlands",
+      "travel_time": 4.5
+    },
+    {
+      "from": "market_row",
+      "to": "orchard",
+      "travel_time": 4.5
+    },
+    {
+      "from": "orchard",
+      "to": "market_row",
+      "travel_time": 2.5
+    },
+    {
+      "from": "orchard",
+      "to": "guild_hall",
+      "travel_time": 2.5
+    },
+    {
+      "from": "guild_hall",
+      "to": "stone_bridge",
+      "travel_time": 1.5
+    },
+    {
+      "from": "guild_hall",
+      "to": "orchard",
+      "travel_time": 4.5
+    },
+    {
+      "from": "guild_hall",
+      "to": "old_mine",
+      "travel_time": 1.5
+    },
+    {
+      "from": "old_mine",
+      "to": "northern_whispering_forest",
+      "travel_time": 4.5
+    },
+    {
+      "from": "old_mine",
+      "to": "guild_hall",
+      "travel_time": 2.5
+    },
+    {
+      "from": "noodletown_north_gate",
+      "to": "market_row",
+      "travel_time": 2.5
+    },
+    {
+      "from": "noodletown_north_gate",
+      "to": "noodletown_town_square",
+      "travel_time": 2.5
+    },
+    {
+      "from": "stone_bridge",
+      "to": "guild_hall",
+      "travel_time": 2.5
+    },
+    {
+      "from": "stone_bridge",
+      "to": "noodletown_east_gate",
+      "travel_time": 0.5
+    },
+    {
+      "from": "stone_bridge",
+      "to": "northern_whispering_forest",
+      "travel_time": 4.5
+    },
+    {
+      "from": "northern_whispering_forest",
+      "to": "old_mine",
+      "travel_time": 1.5
+    },
+    {
+      "from": "northern_whispering_forest",
+      "to": "whispering_forest",
+      "travel_time": 7.5
+    },
+    {
+      "from": "northern_whispering_forest",
+      "to": "stone_bridge",
+      "travel_time": 1.5
+    },
+    {
+      "from": "noodletown_town_square",
+      "to": "noodletown_north_gate",
+      "travel_time": 0.5
+    },
+    {
+      "from": "noodletown_town_square",
+      "to": "noodletown_south_gate",
+      "travel_time": 0.5
+    },
+    {
+      "from": "noodletown_town_square",
+      "to": "noodletown_bank",
+      "travel_time": 1.5
+    },
+    {
+      "from": "noodletown_bank",
+      "to": "noodletown_town_square",
+      "travel_time": 2.5
+    },
+    {
+      "from": "noodletown_bank",
+      "to": "noodletown_east_gate",
+      "travel_time": 0.5
+    },
+    {
+      "from": "noodletown_east_gate",
+      "to": "stone_bridge",
+      "travel_time": 1.5
+    },
+    {
+      "from": "noodletown_east_gate",
+      "to": "noodletown_bank",
+      "travel_time": 1.5
+    },
+    {
+      "from": "noodletown_east_gate",
+      "to": "whispering_forest",
+      "travel_time": 7.5
+    },
+    {
+      "from": "whispering_forest",
+      "to": "northern_whispering_forest",
+      "travel_time": 4.5
+    },
+    {
+      "from": "whispering_forest",
+      "to": "southern_whispering_forest",
+      "travel_time": 4.5
+    },
+    {
+      "from": "whispering_forest",
+      "to": "noodletown_east_gate",
+      "travel_time": 0.5
+    },
+    {
+      "from": "whispering_forest",
+      "to": "deep_whispering_forest",
+      "travel_time": 4.5
+    },
+    {
+      "from": "deep_whispering_forest",
+      "to": "whispering_forest",
+      "travel_time": 7.5
+    },
+    {
+      "from": "deep_whispering_forest",
+      "to": "ancient_shrine",
+      "travel_time": 2.5
+    },
+    {
+      "from": "ancient_shrine",
+      "to": "deep_whispering_forest",
+      "travel_time": 4.5
+    },
+    {
+      "from": "noodletown_south_gate",
+      "to": "noodletown_town_square",
+      "travel_time": 2.5
+    },
+    {
+      "from": "noodletown_south_gate",
+      "to": "river_crossing",
+      "travel_time": 1.5
+    },
+    {
+      "from": "southern_whispering_forest",
+      "to": "whispering_forest",
+      "travel_time": 7.5
+    },
+    {
+      "from": "river_crossing",
+      "to": "noodletown_south_gate",
+      "travel_time": 0.5
+    }
+  ]
+}
